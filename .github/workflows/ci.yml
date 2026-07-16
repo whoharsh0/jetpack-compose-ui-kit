@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: "temurin"
+      - run: chmod +x gradlew
+      - name: Build all modules
+        run: ./gradlew :composecraft-core:assembleRelease :composecraft-theme:assembleRelease :composecraft:assembleRelease :catalog:assembleDebug :sample:assembleDebug --no-daemon
+      - name: Unit tests
+        run: ./gradlew :composecraft-core:testReleaseUnitTest :composecraft:testReleaseUnitTest --no-daemon
+
+  screenshots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: "temurin"
+      - run: chmod +x gradlew
+      - name: Verify Paparazzi
+        run: ./gradlew :composecraft:verifyPaparazziRelease --no-daemon
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: paparazzi-failures
+          path: composecraft/build/paparazzi/failures/
+
+  publish-check:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: "temurin"
+      - run: chmod +x gradlew
+      - name: Publish smoke test
+        run: |
+          ./gradlew :composecraft-core:publishReleasePublicationToMavenLocal \
+            :composecraft-theme:publishReleasePublicationToMavenLocal \
+            :composecraft:publishReleasePublicationToMavenLocal --no-daemon
