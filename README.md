@@ -10,6 +10,7 @@
 [![Kotlin](https://img.shields.io/badge/kotlin-2.0.21-purple)](https://kotlinlang.org)
 
 **→ Full inventory:** [CATALOGUE.md](CATALOGUE.md)  
+**→ Learn how we built it (course):** [LEARNING.md](LEARNING.md)  
 **→ Interactive app:** clone → `./gradlew :catalog:installDebug`  
 **→ Demo flow:** `./gradlew :sample:installDebug`
 
@@ -22,6 +23,18 @@
 | PrimaryGradientButton | ProfileCard |
 |:---------------------:|:-----------:|
 | ![PrimaryGradientButton](docs/screenshots/primary-gradient-button.png) | ![ProfileCard](docs/screenshots/profile-card.png) |
+
+| MetricCard | RatingBar |
+|:----------:|:---------:|
+| ![MetricCard](docs/screenshots/metric-card.png) | ![RatingBar](docs/screenshots/rating-bar.png) |
+
+| OfflineBanner | Boho theme CTA |
+|:-------------:|:--------------:|
+| ![OfflineBanner](docs/screenshots/offline-banner.png) | ![Boho button](docs/screenshots/boho-theme-button.png) |
+
+| Widget card | Skeleton |
+|:-----------:|:--------:|
+| ![WidgetCard](docs/screenshots/widget-card.png) | ![SkeletonBox](docs/screenshots/skeleton-box.png) |
 
 ### Featured SVG icons
 
