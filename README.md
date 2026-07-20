@@ -1,45 +1,87 @@
 # ComposeCraft — Jetpack Compose UI Kit
 
-**Production-grade Jetpack Compose UI library for Android** — 119 components, 134 SVG icons, 24 screen templates, 180 core utilities, and 100 theme presets.
+**Production-grade Jetpack Compose UI library for Android**
 
-Keywords: Jetpack Compose · Material 3 · Android UI Kit · Kotlin · Compose Components · Theme Presets · SVG Icons
+119 components · 134 SVG icons · 24 screen templates · 180 utilities · 100 themes
 
 [![Version](https://img.shields.io/badge/version-3.1.0-blue)](gradle.properties)
-[![Components](https://img.shields.io/badge/components-119-indigo)](composecraft/src/main/java/com/composecraft/ui)
-[![SVG Icons](https://img.shields.io/badge/SVG%20icons-134-teal)](composecraft/src/main/assets/svg)
-[![Templates](https://img.shields.io/badge/templates-24-blue)](composecraft/src/main/java/com/composecraft/ui/templates)
-[![Utilities](https://img.shields.io/badge/utilities-180-orange)](composecraft-core/src/main/java/com/composecraft/core)
-[![Themes](https://img.shields.io/badge/themes-100-purple)](composecraft-theme/src/main/java/com/composecraft/ui/theme)
-[![Kotlin](https://img.shields.io/badge/kotlin-2.0.21-purple)](https://kotlinlang.org)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Catalogue](https://img.shields.io/badge/catalogue-full%20list-orange)](CATALOGUE.md)
+[![Kotlin](https://img.shields.io/badge/kotlin-2.0.21-purple)](https://kotlinlang.org)
+
+**→ Full inventory:** [CATALOGUE.md](CATALOGUE.md)  
+**→ Interactive app:** clone → `./gradlew :catalog:installDebug`  
+**→ Demo flow:** `./gradlew :sample:installDebug`
 
 ---
 
-## Why ComposeCraft?
+## Previews
 
-A complete **Jetpack Compose UI kit** you can drop into production apps: buttons, inputs, cards, navigation, chat, gestures, screen templates, 100 Material 3 themes, and 134 precise SVG icons with Android vector drawables.
+[![Catalogue overview](docs/screenshots/catalogue-overview.svg)](CATALOGUE.md)
 
----
+| PrimaryGradientButton | ProfileCard |
+|:---------------------:|:-----------:|
+| ![PrimaryGradientButton](docs/screenshots/primary-gradient-button.png) | ![ProfileCard](docs/screenshots/profile-card.png) |
 
-## Modules (v3)
+### Featured SVG icons
 
-| Module | Artifact | Use when |
-|--------|----------|----------|
-| `composecraft` | `com.composecraft:composecraft` | Full UI kit (default) |
-| `composecraft-core` | `com.composecraft:composecraft-core` | Utilities & data layer only |
-| `composecraft-theme` | `com.composecraft:composecraft-theme` | 100 theme presets only |
-| `catalog` | — | Browse app (Play Store ready) |
-| `sample` | — | End-to-end demo app |
+![Featured SVG icons](docs/screenshots/svg-icons-featured.svg)
 
-See [MODULAR.md](MODULAR.md) for dependency examples.
+### All 134 SVG icons
+
+[![ComposeCraft SVG icons sheet](docs/screenshots/svg-icons-sheet.svg)](docs/screenshots/svg-icons-sheet.svg)
 
 ---
 
-## Quick start
+## How do I actually use / browse this?
 
+### 1. Interactive catalogue app (recommended)
+
+The **`catalog`** module is a browseable Android app: categories, search, copy-paste snippets, theme gallery, and SVG icon gallery.
+
+```bash
+git clone https://github.com/whoharsh0/jetpack-compose-ui-kit.git
+cd jetpack-compose-ui-kit
+./gradlew :catalog:installDebug
+```
+
+Open **ComposeCraft Catalog** on your emulator/phone.
+
+What you’ll see inside the app:
+- Home → categories (buttons, cards, inputs, …)
+- **Search** across components / utilities / templates
+- **Theme Gallery** (100 presets)
+- **SVG Icon Library** (134 icons, filter by category)
+- Component detail → live preview + **copy snippet**
+
+### 2. End-to-end sample app
+
+```bash
+./gradlew :sample:installDebug
+```
+
+Runs `MasterAppFlowHost`: onboarding → auth → home / shop / search.
+
+### 3. Drop into your own app (JitPack)
+
+<a id="install"></a>
+
+**settings.gradle.kts**
+```kotlin
+dependencyResolutionManagement {
+    repositories {
+        mavenCentral()
+        maven(url = "https://jitpack.io")
+    }
+}
+```
+
+**build.gradle.kts**
 ```kotlin
 dependencies {
-    implementation("com.composecraft:composecraft:3.1.0")
+    implementation("com.github.whoharsh0:jetpack-compose-ui-kit:3.1.0")
+    // or module artifacts when published:
+    // implementation("com.composecraft:composecraft:3.1.0")
 }
 ```
 
@@ -50,60 +92,130 @@ ComposeCraftTheme(preset = ThemePreset.SAPPHIRE) {
 }
 ```
 
-### Run apps
+### 4. Find things in the IDE / repo
 
-```bash
-./gradlew :catalog:installDebug    # Component catalog with search + SVG gallery
-./gradlew :sample:installDebug      # Full MasterAppFlowHost demo
-```
+| Need | Go here |
+|------|---------|
+| Master counts | `ComposeCraftIndex` |
+| Every SVG | `ComposeCraftSvgIndex` + [assets/svg](composecraft/src/main/assets/svg/) |
+| Drawables | `R.drawable.cc_ic_*` |
+| Catalog data (names + snippets) | `CatalogRepository` |
+| Utilities index | `ComposeCraftUtilitiesIndex` |
+| Written list of everything | **[CATALOGUE.md](CATALOGUE.md)** |
 
 ---
 
-## What's in v3.1
+## What’s included
 
-- **134 SVG icons** — precise 24×24 stroke icons (navigation, actions, media, commerce, …) as SVG + vector drawables
-- **CraftSvgIcon** — tintable Compose icon component + `ComposeCraftSvgIndex`
-- **SVG gallery** in the catalog app
+| Area | Count | Access |
+|------|------:|--------|
+| UI components | **119** | `com.composecraft.ui.*` · catalog app |
+| SVG icons | **134** | `CraftSvgIcon` · `assets/svg` · `cc_ic_*` |
+| Screen templates | **24** | `com.composecraft.ui.templates.*` |
+| Theme presets | **100** | `ThemePreset` · theme gallery |
+| Core utilities | **180** | `com.composecraft.core.*` |
+| Apps | **2** | `:catalog` browse · `:sample` demo |
 
-### Also in v3.0
+### Components (by category)
 
-- **Catalog search** — global search + filters across 300+ entries
-- **Copy snippet** — one-tap copy on component detail
-- **5 templates** — Media Player, Social Feed, Booking, Finance, Chat Thread
-- **Architecture helpers** — FormStateHolder, PaginationViewModel, OptimisticUiHelper, OfflineQueue
-- **Platform UI** — BiometricPromptHost, ShareSheetRow, InAppUpdateBanner, DeepLinkHandler
-- **A11y + tokens** — A11yUtilities, ComposeCraftTokens, minimumTouchTarget
-- **Modular publish** — core / theme / ui artifacts
-- **Unit tests** + **Paparazzi** visual regression
-- **Component generator** — `tools/generate-component.ps1`
+<details>
+<summary><b>Buttons</b> (15)</summary>
+
+`PrimaryGradientButton` · `SecondaryOutlinedButton` · `IconCircleButton` · `FloatingActionPill` · `SegmentedControl` · `GhostOutlineButton` · `GlassmorphismButton` · `NeonGlowButton` · `BohoClayButton` · `MaximalElevatedButton` · `RatingBar` · `SocialLoginButton` · `LoadingIconButton` · `ToggleChip` · `LinkTextButton`
+</details>
+
+<details>
+<summary><b>Inputs</b> (12)</summary>
+
+`SearchTextField` · `LabeledTextField` · `OtpInputField` · `UnderlineTextField` · `FilledPillTextField` · `PasswordTextField` · `StepperInput` · `SwitchRow` · `SliderField` · `MultilineTextField` · `CreditCardField` · `ImagePickerRow`
+</details>
+
+<details>
+<summary><b>Cards</b> (14)</summary>
+
+`ProfileCard` · `StatsCard` · `ImageOverlayCard` · `GlassmorphismCard` · `BentoGridCard` · `NeumorphicCard` · `GradientBorderCard` · `LuxuryGoldCard` · `ProductCard` · `MetricCard` · `AlertCard` · `TestimonialCard` · `PromoBannerCard` · `ComparisonCard`
+</details>
+
+<details>
+<summary><b>Lists · Layout · Navigation · Feedback · Chat · Animation · Gestures · Pagination</b></summary>
+
+**Lists:** `SettingsListItem` · `NotificationListItem` · `SelectableListItem` · `SwipeToDismissListItem` · `TimelineItem` · `RankListItem` · `CheckboxListItem` · `ExpandableListItem`  
+
+**Layout:** `SectionHeader` · `EmptyStateView` · `LoadingShimmerRow` · `ImageCarousel` · `FeatureGrid` · `DotPageIndicator` · `SkeletonBox` · `ChipGroup` · `CartSummaryBar` · `StepProgressBar` · …  
+
+**Navigation:** `CraftBottomBar` · `CraftScrollableTabs` · `CraftNavigationDrawer` · `CraftNavHost`  
+
+**Feedback:** `InfoBanner` · `ConfirmationDialog` · `OfflineBanner` · `BiometricPromptHost` · `InAppUpdateBanner` · …  
+
+**Chat:** `ChatBubble` · `TypingIndicator` · `DateSeparator` · `MessageInputBar`  
+
+**Animation:** `CrossfadeContent` · `FadeSlideIn` · `ScaleBounceIn` · `ShakeOnError` · `RotatingLoader` · `AnimatedCounter`  
+
+**Gestures / paging:** `SwipeableBox` · `PinchZoomContainer` · `PaginatedLazyColumn` · `LoadMoreButton`
+</details>
+
+→ **Every name listed:** [CATALOGUE.md](CATALOGUE.md)
+
+### Screen templates (24)
+
+Login · Onboarding · Settings · Profile · Auth Flow · Sign Up · Forgot Password · Home Dashboard · App Flow · Shop · Checkout · E-commerce Flow · Search & Filter · **Master App Flow** · Splash · Error · Notifications · About · Edit Profile · Media Player · Social Feed · Booking · Finance · Chat Thread
+
+### SVG icons (134 across 12 categories)
+
+actions (19) · commerce (10) · communication (10) · data (9) · files (10) · media (12) · navigation (12) · social (8) · status (12) · system (12) · tools (10) · user (10)
+
+```kotlin
+CraftSvgIcon(iconId = "shopping_cart", contentDescription = null)
+```
+
+### Themes (100)
+
+```kotlin
+ComposeCraftTheme(preset = ThemePreset.NEON) { /* UI */ }
+```
+
+DEFAULT · MIDNIGHT · BOHO · NEON · OCEAN · FOREST · SAKURA · LUXURY · SAPPHIRE · … (+90)
+
+---
+
+## Modules
+
+| Module | Artifact | Use when |
+|--------|----------|----------|
+| `composecraft` | full UI kit | default dependency |
+| `composecraft-core` | utilities / data | logic only |
+| `composecraft-theme` | 100 presets | theming only |
+| `catalog` | — | **browse everything** |
+| `sample` | — | full demo |
+
+See [MODULAR.md](MODULAR.md).
 
 ---
 
 ## Project structure
 
 ```
-ComposeCraft/
-├── composecraft-core/     # Utilities, network, Room, ViewModels
-├── composecraft-theme/    # 100 ThemePreset + tokens
-├── composecraft/          # UI components, templates, SVG icons
-├── catalog/               # Browse app
-├── sample/                # Demo app
-├── tools/                 # Generators (components, SVG icons)
-└── .github/workflows/     # CI + Paparazzi + publish
+jetpack-compose-ui-kit/
+├── CATALOGUE.md              ← full list of everything
+├── docs/screenshots/         ← README previews + SVG sheet
+├── composecraft/             ← components, templates, SVG + drawables
+├── composecraft-core/        ← 180 utilities
+├── composecraft-theme/       ← 100 ThemePreset
+├── catalog/                  ← interactive catalogue app
+├── sample/                   ← MasterAppFlowHost demo
+└── tools/                    ← generators (components, SVG icons)
 ```
 
 ---
 
 ## Publishing
 
-- JitPack: tag `v3.1.0`
+- JitPack: `com.github.whoharsh0:jetpack-compose-ui-kit:3.1.0`
 - Maven Local: `./gradlew publishReleasePublicationToMavenLocal`
-- Maven Central: see [MAVEN_CENTRAL.md](MAVEN_CENTRAL.md)
+- Maven Central notes: [MAVEN_CENTRAL.md](MAVEN_CENTRAL.md)
 
 ---
 
-## Agent / Cursor usage
+## License
 
-See [AGENTS.md](AGENTS.md) for rules when using AI assistants with this library.
-
-Search indexes: `ComposeCraftIndex`, `ComposeCraftSvgIndex`, `ComposeCraftUtilitiesIndex`, `CatalogRepository`.
+MIT — see [LICENSE](LICENSE).
